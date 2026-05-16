@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP Final Exam — Targeted Study Notes (ASTU)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface2: #f3f1ee;
+    --border: #e2ddd7;
+    --text: #1a1916;
+    --muted: #6b6860;
+    --accent: #c8590a;
+    --accent-bg: #fff4ee;
+    --blue: #1a5fa8;
+    --blue-bg: #eef4fc;
+    --blue-border: #b8d0ec;
+    --green: #1a7a42;
+    --green-bg: #eef7f1;
+    --purple: #5c3d9e;
+    --purple-bg: #f3effe;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --yellow-bg: #fefce8;
+    --yellow: #854d0e;
+    --yellow-border: #ca8a04;
+    --header-bg: #1a1916;
+    --header-text: #faf9f7;
+    --header-muted: #a09d98;
+    --score-bg: #fff8f0;
+    --score-border: #f5c98a;
+    --score-text: #854d0e;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f0f0d;
+    --surface: #151410;
+    --surface2: #1d1b16;
+    --border: #2a2620;
+    --text: #f1ede6;
+    --muted: #b3ada5;
+    --accent: #ff8a3d;
+    --accent-bg: #24160f;
+    --blue: #7bb6ff;
+    --blue-bg: #121a24;
+    --blue-border: #294462;
+    --green: #6ad39b;
+    --green-bg: #111f18;
+    --purple: #b59bff;
+    --purple-bg: #1b1529;
+    --red: #ff7a7a;
+    --red-bg: #2a1414;
+    --yellow-bg: #2a210f;
+    --yellow: #f4bf5f;
+    --yellow-border: #d0871f;
+    --header-bg: #14130f;
+    --header-text: #f1ede6;
+    --header-muted: #c7c1ba;
+    --score-bg: #1f1711;
+    --score-border: #5a3c13;
+    --score-text: #f4bf5f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Serif', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── Header ── */
+  .header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 32px 36px;
+    border-radius: 6px;
+    margin-bottom: 40px;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header p { font-size: 0.88rem; color: var(--header-muted); font-style: italic; }
+
+  .theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .theme-toggle:hover { background: var(--surface2); }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Section ── */
+  .section { margin-bottom: 44px; }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--blue);
+    margin: 20px 0 8px;
+  }
+
+  p { margin-bottom: 10px; color: var(--text); }
+  strong { font-weight: 600; }
+  em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+  /* ── Callout boxes ── */
+  .box {
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.93rem;
+  }
+  .box.orange { background: var(--accent-bg); border-left: 3px solid var(--accent); }
+  .box.blue   { background: var(--blue-bg);   border-left: 3px solid var(--blue); }
+  .box.green  { background: var(--green-bg);  border-left: 3px solid var(--green); }
+  .box.purple { background: var(--purple-bg); border-left: 3px solid var(--purple); }
+  .box.red    { background: var(--red-bg);    border-left: 3px solid var(--red); }
+  .box.yellow { background: var(--yellow-bg); border-left: 3px solid var(--yellow-border); }
+
+  .box-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  /* ── Cards grid ── */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  @media(max-width:600px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+  .card-head {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  /* ── Lists ── */
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; font-size: 0.93rem; }
+
+  /* ── Table ── */
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; }
+  th {
+    background: var(--surface2);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    color: var(--muted);
+  }
+  td { padding: 8px 12px; border: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--surface2); }
+
+  /* ── Q&A pattern ── */
+  .qa {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .qa-q {
+    background: var(--surface2);
+    padding: 10px 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .qa-a {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+  .ans-badge {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-right: 6px;
+  }
+
+  /* ── Pipeline flow ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 14px 0;
+    font-size: 0.82rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .pipe-step {
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    color: var(--blue);
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 4px;
+  }
+  .pipe-arrow {
+    color: var(--muted);
+    padding: 0 6px;
+    font-size: 0.8rem;
+  }
+
+  /* ── Code ── */
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    background: var(--surface2);
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: var(--purple);
+  }
+
+  /* ── Divider ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ── Discussion answer block ── */
+  .discussion {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .discussion-header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 10px 16px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .discussion-body { padding: 16px 18px; font-size: 0.91rem; }
+  .discussion-body h4 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin: 12px 0 4px;
+  }
+  .discussion-body h4:first-child { margin-top: 0; }
+
+  /* ── Score note ── */
+  .score-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--score-bg);
+    border: 1px solid var(--score-border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--score-text);
+    margin-bottom: 20px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-row">
+      <div class="tag">ASTU · NLP Final Exam Prep · Based on Jan-2026 Exam</div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+    <h1>NLP Targeted Study Notes</h1>
+    <p>Covers all 30 MCQ topics + 5 discussion questions from the previous final exam</p>
+  </div>
+
+  <div class="score-note">📋 Exam: 50 marks · 2 hours · Part I: MCQ (30 Qs) + Part II: Discussion (5 Qs)</div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 1: AMHARIC NLP BASICS -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 1 · Questions 1–3, 9, 29</div>
+    <h2>Amharic NLP — Preprocessing & Challenges</h2>
+
+    <div class="box blue">
+      <div class="box-title">Q1 Answer = B</div>
+      <strong>Most critical preprocessing step for Amharic NLP:</strong> <em>Handling Geez-based morphology</em>.
+      Amharic uses the Ethiopic/Geez script and has highly complex morphology — a single word can contain a verb, subject, object, and tense all fused together.
+    </div>
+
+    <div class="box blue">
+      <div class="box-title">Q2 Answer = C</div>
+      <strong>Why tokenization is challenging for Amharic:</strong> <em>Words may include affixes and fused morphemes</em>.
+      One Amharic word can encode what takes an entire English phrase to express. Simple space-based tokenization fails.
+    </div>
+
+    <h3>Key Amharic NLP Facts to Know</h3>
+    <table>
+      <tr><th>Challenge</th><th>Explanation</th></tr>
+      <tr><td>Geez-based morphology</td><td>Complex root-and-pattern system; one word = multiple English words</td></tr>
+      <tr><td>Tokenization</td><td>Affixes and fused morphemes make word boundaries unclear</td></tr>
+      <tr><td>Low-resource language</td><td>Limited labeled datasets — main reason it's "low-resource" (Q9 = C)</td></tr>
+      <tr><td>Domain-specific data (Q29 = B)</td><td>Improves <em>contextual understanding</em> for tasks like news classification</td></tr>
+      <tr><td>Real-world deployment (Q26 = B)</td><td>Most affected by <em>dataset quality</em>, not GPU or font style</td></tr>
+    </table>
+
+    <div class="box orange">
+      <div class="box-title">⚠ Exam Trap</div>
+      Amharic is low-resource <strong>because of limited labeled datasets</strong> — NOT because it lacks speakers, grammar, or digital text. Many people speak it but annotated data is scarce.
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 2: NLP TASKS -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 2 · Questions 3, 4, 19, 30</div>
+    <h2>Core NLP Tasks</h2>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">Text Classification (Q3 = B)</div>
+        Assigns <strong>predefined categories</strong> to documents (e.g., news articles → sports/politics/business). Not generation, not topic discovery.
+      </div>
+      <div class="card">
+        <div class="card-head">Sentiment Analysis (Q4 = B, Q30 = C)</div>
+        Goal: <strong>Classify emotional polarity</strong> of text. Output: <strong>Polarity classes</strong> (positive / negative / neutral), NOT named entities or language labels.
+      </div>
+      <div class="card">
+        <div class="card-head">Chatbot / NLU (Q19 = B)</div>
+        Chatbots primarily perform <strong>human-computer interaction using language</strong>. Not just summarization or speech recognition.
+      </div>
+      <div class="card">
+        <div class="card-head">Keyword Extraction (Q16 = B, Q18 = B)</div>
+        Goal: <strong>Identify important terms</strong> in text. Common method: <strong>TF-IDF</strong> (Q17 = B). For Afaan Oromo sports: finding domain-specific terms (Q18 = B).
+      </div>
+    </div>
+
+    <div class="box green">
+      <div class="box-title">Quick Match — Task → Output</div>
+      <ul>
+        <li><strong>Sentiment Analysis</strong> → Positive / Negative / Neutral labels</li>
+        <li><strong>Text Classification</strong> → Predefined category labels</li>
+        <li><strong>NER (Named Entity Recognition)</strong> → Person, Location, Organization</li>
+        <li><strong>Keyword Extraction</strong> → Important terms/phrases</li>
+        <li><strong>Topic Modeling</strong> → Topics discovered from data (unsupervised)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 3: WORD REPRESENTATIONS -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 3 · Questions 6</div>
+    <h2>Text Representations — Which Captures Semantics?</h2>
+
+    <table>
+      <tr><th>Method</th><th>Semantic Similarity?</th><th>Dense?</th><th>Exam Answer</th></tr>
+      <tr><td>Bag of Words</td><td>❌ No</td><td>❌ Sparse</td><td>—</td></tr>
+      <tr><td>TF-IDF</td><td>❌ No</td><td>❌ Sparse</td><td>—</td></tr>
+      <tr><td><strong>Word Embeddings</strong></td><td>✅ Yes — best!</td><td>✅ Dense</td><td><em>Q6 = C</em></td></tr>
+      <tr><td>Character counts</td><td>❌ No</td><td>❌ Sparse</td><td>—</td></tr>
+    </table>
+
+    <div class="box blue">
+      <strong>Why word embeddings capture semantic similarity:</strong> Words used in similar contexts get similar vectors. "King" and "Queen" are close; "cat" and "dog" are close. Vector arithmetic even works: King − Man + Woman ≈ Queen.
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 4: MODELS & ARCHITECTURES -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 4 · Questions 5, 7, 8</div>
+    <h2>Pretrained Models — AfriBERTa & Transformers</h2>
+
+    <div class="box purple">
+      <div class="box-title">Q5 Answer = B | Q7 Answer = C</div>
+      <strong>AfriBERTa</strong> is a <em>multilingual transformer pretrained on African languages</em>. Its architecture is the <em>Transformer</em> (not CNN, not RNN, not Naïve Bayes).
+    </div>
+
+    <h3>Pretrained Language Models — Key Facts</h3>
+    <ul>
+      <li><strong>Key advantage (Q8 = C):</strong> They <em>transfer learned linguistic knowledge</em> to new tasks. They still need some data for fine-tuning; they don't eliminate preprocessing; they work for many languages.</li>
+      <li><strong>AfriBERTa:</strong> Specifically designed for African languages including Amharic, Afaan Oromo, Swahili, etc.</li>
+      <li><strong>BERT-based models</strong> use the Transformer encoder architecture — bidirectional context.</li>
+      <li><strong>Transfer learning (Q10 = B):</strong> The main technique to improve low-resource NLP performance.</li>
+    </ul>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">Transformer Architecture</div>
+        <ul>
+          <li>Self-attention mechanism</li>
+          <li>Positional encoding</li>
+          <li>Encoder / Decoder stacks</li>
+          <li>Handles long-range dependencies</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head">Why Transformers Beat RNNs/CNNs</div>
+        <ul>
+          <li>Parallel processing (faster)</li>
+          <li>Better at long sequences</li>
+          <li>Attention = direct word connections</li>
+          <li>Pretrained on massive corpora</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 5: LOW-RESOURCE NLP -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 5 · Questions 9, 10, 12</div>
+    <h2>Low-Resource Languages & Multilingual NLP</h2>
+
+    <div class="box orange">
+      <div class="box-title">Q9 = C · Q10 = B · Q12 = B</div>
+      <ul>
+        <li>Amharic is low-resource mainly because: <em>limited labeled datasets exist</em></li>
+        <li>Best technique for low-resource NLP: <em>Transfer learning</em></li>
+        <li>Multilingual toxic comment detection is hard because: <em>cultural and linguistic variations affect meaning</em></li>
+      </ul>
+    </div>
+
+    <h3>Strategies for Low-Resource NLP</h3>
+    <table>
+      <tr><th>Strategy</th><th>Description</th></tr>
+      <tr><td><strong>Transfer Learning</strong></td><td>Use a model pretrained on high-resource languages, fine-tune on low-resource data</td></tr>
+      <tr><td><strong>Cross-lingual Models</strong></td><td>AfriBERTa, mBERT — trained on multiple languages simultaneously</td></tr>
+      <tr><td><strong>Data Augmentation</strong></td><td>Expand limited training data synthetically</td></tr>
+      <tr><td><strong>Active Learning</strong></td><td>Strategically choose which data to annotate to maximize model improvement</td></tr>
+    </table>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 6: LANGUAGE DETECTION -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 6 · Question 11</div>
+    <h2>Language Detection Models</h2>
+
+    <div class="box blue">
+      <div class="box-title">Q11 Answer = B</div>
+      Language detection models primarily rely on <em>character and word patterns</em> — the statistical distribution of characters and n-grams is distinctive per language. NOT image features, NOT speech signals alone.
+    </div>
+
+    <h3>How Language Detection Works</h3>
+    <ul>
+      <li>Analyze <strong>character n-gram distributions</strong> — each language has unique patterns</li>
+      <li>Amharic's Ethiopic script makes it easily distinguishable from Latin-script languages</li>
+      <li>For closely related languages, word-level patterns and vocabulary differences help</li>
+      <li><strong>Why it matters in multilingual NLP:</strong> A system must know which language it's processing before applying language-specific tools (tokenizers, models)</li>
+    </ul>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 7: EVALUATION METRICS -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 7 · Questions 13, 14, 15</div>
+    <h2>Evaluation Metrics</h2>
+
+    <table>
+      <tr><th>Metric</th><th>Definition</th><th>When to Use</th></tr>
+      <tr><td><strong>Accuracy</strong></td><td>Correct predictions / Total predictions</td><td>Balanced classes only</td></tr>
+      <tr><td><strong>Precision</strong></td><td>True Positives / (TP + FP)</td><td>When false positives are costly</td></tr>
+      <tr><td><strong>Recall</strong></td><td>True Positives / (TP + FN)</td><td>When false negatives are costly</td></tr>
+      <tr><td><strong>F1-Score (Q13 = D)</strong></td><td>Harmonic mean of Precision & Recall</td><td><em>Imbalanced classes</em> — best overall metric</td></tr>
+      <tr><td><strong>Confusion Matrix (Q14 = B)</strong></td><td>Table of TP, TN, FP, FN</td><td>Visualize classification errors</td></tr>
+    </table>
+
+    <div class="box red">
+      <div class="box-title">Q15 Answer = A — High Recall, Low Precision</div>
+      High recall + low precision = <em>many false positives</em>. The model catches most real positives (high recall) but also incorrectly flags many negatives as positive (many false positives = low precision).
+    </div>
+
+    <div class="box green">
+      <div class="box-title">Memory Aid</div>
+      <strong>Precision</strong> = "Of all I flagged as positive, how many truly were?" (Quality)<br>
+      <strong>Recall</strong> = "Of all actual positives, how many did I find?" (Coverage)<br>
+      <strong>F1</strong> = Balance of both — best for imbalanced datasets (toxic comments, rare disease detection)
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 8: RAG -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 8 · Questions 20, 21</div>
+    <h2>Retrieval-Augmented Generation (RAG)</h2>
+
+    <div class="box purple">
+      <div class="box-title">Q20 = B · Q21 = B</div>
+      <strong>RAG combines:</strong> <em>Retrieval systems + Text generation models</em><br>
+      <strong>In an Amharic RAG system, retrieval is used to:</strong> <em>Fetch relevant documents before generation</em>
+    </div>
+
+    <h3>How RAG Works</h3>
+    <div class="pipeline">
+      <div class="pipe-step">User Query</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Retriever</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Relevant Docs</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Generator (LLM)</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Answer</div>
+    </div>
+
+    <ul>
+      <li><strong>Why RAG?</strong> LLMs have knowledge cutoffs; RAG lets them access up-to-date, domain-specific knowledge</li>
+      <li><strong>Amharic RAG:</strong> Retrieves Amharic documents, then generates responses grounded in retrieved content</li>
+      <li><strong>Key benefit:</strong> Reduces hallucinations by grounding answers in retrieved evidence</li>
+    </ul>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 9: EXPLAINABLE AI -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 9 · Questions 22, 23, 24</div>
+    <h2>Explainable AI (XAI) in NLP</h2>
+
+    <table>
+      <tr><th>Question</th><th>Answer</th><th>Key Fact</th></tr>
+      <tr><td>Q22</td><td><em>B</em></td><td>XAI is important because it <strong>helps users understand model decisions</strong></td></tr>
+      <tr><td>Q23</td><td><em>A — LIME</em></td><td>LIME (Local Interpretable Model-agnostic Explanations) is used for explaining NLP model predictions. Not PCA, not K-means, not backpropagation.</td></tr>
+      <tr><td>Q24</td><td><em>B</em></td><td>Amharic chatbot important in healthcare because <strong>decisions may affect patient outcomes</strong></td></tr>
+    </table>
+
+    <div class="box orange">
+      <div class="box-title">LIME — What You Need to Know</div>
+      <strong>LIME</strong> = Local Interpretable Model-agnostic Explanations. It explains <em>individual predictions</em> by creating a simpler, interpretable model around a specific input. Highlights which words/features drove a particular classification decision.
+    </div>
+
+    <h3>Why XAI Matters for Healthcare NLP</h3>
+    <ul>
+      <li>Doctors need to understand <em>why</em> a model suggests a diagnosis</li>
+      <li>Patient outcomes depend on accurate, trustworthy recommendations</li>
+      <li>Regulatory requirements demand transparency in medical AI</li>
+      <li>Cultural context in Amharic symptom descriptions must be interpretable</li>
+    </ul>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 10: NLP PIPELINE -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 10 · Question 25</div>
+    <h2>NLP Pipeline Order</h2>
+
+    <div class="box green">
+      <div class="box-title">Q25 Answer = B — Correct Pipeline Order</div>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipe-step">Data Collection</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Preprocessing</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Modeling</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">Evaluation</div>
+    </div>
+
+    <h3>Each Stage Explained</h3>
+    <table>
+      <tr><th>Stage</th><th>What Happens</th><th>Amharic Example</th></tr>
+      <tr><td><strong>Data Collection</strong></td><td>Gather raw text data</td><td>Scrape Amharic news websites, social media</td></tr>
+      <tr><td><strong>Preprocessing</strong></td><td>Tokenization, normalization, morphological analysis</td><td>Handle Geez script, segment morphemes</td></tr>
+      <tr><td><strong>Modeling</strong></td><td>Train/fine-tune ML/DL model</td><td>Fine-tune AfriBERTa on Amharic news</td></tr>
+      <tr><td><strong>Evaluation</strong></td><td>Measure performance with metrics</td><td>F1-score on test set</td></tr>
+    </table>
+
+    <div class="box orange">
+      <div class="box-title">Also Know — Q26 (Deployment factor) = B</div>
+      Real-world deployment of Amharic NLP is MOST affected by <em>dataset quality</em>. Poor quality data → poor model performance regardless of GPU power.
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- TOPIC 11: DATA & ETHICS -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Topic 11 · Questions 27, 28</div>
+    <h2>Data Leakage & Ethics</h2>
+
+    <div class="box red">
+      <div class="box-title">Q27 Answer = B — Data Leakage</div>
+      <strong>Data leakage in NLP</strong> = <em>using test data during training</em>. This makes the model appear to perform well but it has "cheated" — seen the test data. Results won't generalize to truly new data.
+      <br><br>NOT: using unlabeled data (that's semi-supervised learning), token duplication, or stopword removal.
+    </div>
+
+    <div class="box red">
+      <div class="box-title">Q28 Answer = B — Ethical Issue in Toxic Comment Detection</div>
+      Most relevant ethical issue: <em>Bias and fairness</em>. A toxic comment detector trained on biased data may unfairly flag content from certain communities or miss genuinely toxic content from others.
+    </div>
+
+    <h3>Ethics in NLP — Key Issues</h3>
+    <ul>
+      <li><strong>Bias & Fairness:</strong> Models learn biases from training data → unfair outcomes</li>
+      <li><strong>Privacy:</strong> NLP models trained on personal text may leak sensitive information</li>
+      <li><strong>Representation:</strong> Low-resource languages underrepresented → poorer quality NLP</li>
+      <li><strong>Cultural context:</strong> What's "toxic" varies across cultures and languages</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <!-- =============================== -->
+  <!-- PART TWO: DISCUSSION QUESTIONS -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Part Two · Discussion Questions (5 × marks)</div>
+    <h2>Discussion Question Model Answers</h2>
+
+    <!-- DQ1 -->
+    <div class="discussion">
+      <div class="discussion-header">Q1 — Full NLP Pipeline for Amharic News Classification</div>
+      <div class="discussion-body">
+        <h4>1. Data Collection</h4>
+        Collect Amharic news articles from websites (BBC Amharic, DW Amharic, Ethiopian newspapers). Annotate articles with category labels: Politics, Sports, Business, Health, etc.
+
+        <h4>2. Preprocessing</h4>
+        <ul>
+          <li><strong>Tokenization:</strong> Segment Amharic text (accounting for fused morphemes)</li>
+          <li><strong>Morphological analysis:</strong> Handle Geez-based morphology — stem extraction</li>
+          <li><strong>Normalization:</strong> Standardize Ethiopic characters (some have multiple encodings)</li>
+          <li><strong>Stop word removal:</strong> Remove common Amharic function words</li>
+        </ul>
+
+        <h4>3. Feature Extraction / Representation</h4>
+        Use <strong>word embeddings</strong> (pretrained AfriBERTa tokenizer) or TF-IDF for baseline. Word embeddings capture semantic meaning better.
+
+        <h4>4. Modeling</h4>
+        Fine-tune <strong>AfriBERTa</strong> (multilingual transformer pretrained on African languages) on the labeled news dataset. AfriBERTa already understands Amharic from pretraining.
+
+        <h4>5. Training</h4>
+        Split data: 80% train / 10% validation / 10% test. Train with cross-entropy loss, Adam optimizer. Use early stopping to prevent overfitting.
+
+        <h4>6. Evaluation</h4>
+        Measure: <strong>F1-score</strong> (preferred for potentially imbalanced classes), accuracy, precision, recall. Use confusion matrix to identify which categories are confused.
+
+        <h4>7. Deployment</h4>
+        Deploy as API or web service. Monitor for drift — retrain when performance degrades. Dataset quality is the most critical factor for real-world success.
+      </div>
+    </div>
+
+    <!-- DQ2 -->
+    <div class="discussion">
+      <div class="discussion-header">Q2 — Challenges of Low-Resource Languages (Amharic & Afaan Oromo)</div>
+      <div class="discussion-body">
+        <h4>Challenges</h4>
+        <ul>
+          <li><strong>Limited labeled data:</strong> Few annotated datasets available for training supervised models</li>
+          <li><strong>Complex morphology:</strong> Amharic (Geez-based), Afaan Oromo (agglutinative) — one word encodes multiple grammatical features</li>
+          <li><strong>No standardized NLP tools:</strong> Few tokenizers, POS taggers, parsers designed for these languages</li>
+          <li><strong>Script complexity:</strong> Ethiopic script has 345+ syllabic characters</li>
+          <li><strong>Code-switching:</strong> Speakers mix languages (Amharic + English) in social media</li>
+        </ul>
+
+        <h4>How Modern NLP Addresses Them</h4>
+        <ul>
+          <li><strong>Transfer learning:</strong> Fine-tune multilingual models (AfriBERTa, mBERT) on small Amharic/Oromo datasets</li>
+          <li><strong>Cross-lingual embeddings:</strong> Share representations across languages — knowledge transfers from high-resource to low-resource languages</li>
+          <li><strong>Data augmentation:</strong> Back-translation, paraphrasing to increase data size</li>
+          <li><strong>Community-driven annotation:</strong> Crowdsourcing data labeling from native speakers</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DQ3 -->
+    <div class="discussion">
+      <div class="discussion-header">Q3 — Language Detection Model: How It Works & Why It's Important</div>
+      <div class="discussion-body">
+        <h4>How Language Detection Works</h4>
+        <ul>
+          <li><strong>Character n-gram model:</strong> Each language has a distinctive distribution of character sequences. "ብ", "ነ", "ተ" in Ethiopic script immediately signal Amharic.</li>
+          <li><strong>Training:</strong> Train a classifier on labeled text samples from each language. Features = character/word n-gram frequencies.</li>
+          <li><strong>Prediction:</strong> Given new text, compute similarity of its n-gram distribution to each language model → output the most likely language.</li>
+          <li><strong>Modern approach:</strong> Transformer-based models (like LangDetect) use contextual embeddings for better accuracy, especially for short texts.</li>
+        </ul>
+
+        <h4>Why It's Important in Multilingual NLP</h4>
+        <ul>
+          <li><strong>Routing:</strong> A multilingual system must direct input to the correct language-specific model (Amharic tokenizer vs English tokenizer)</li>
+          <li><strong>Code-switching detection:</strong> Identify when a speaker switches languages mid-sentence</li>
+          <li><strong>Data filtering:</strong> During dataset creation, ensure Amharic data doesn't get mixed with other Ethiopic-script languages (Tigrinya, etc.)</li>
+          <li><strong>User experience:</strong> Chatbots automatically respond in the user's language</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DQ4 -->
+    <div class="discussion">
+      <div class="discussion-header">Q4 — Why Explainability is Critical in Amharic Healthcare NLP Chatbot</div>
+      <div class="discussion-body">
+        <h4>Why Explainability Matters</h4>
+        <ul>
+          <li><strong>Decisions affect patient outcomes:</strong> A misdiagnosis or wrong medical advice can harm or kill. Doctors and patients need to understand why the chatbot gave a recommendation.</li>
+          <li><strong>Trust building:</strong> Healthcare professionals won't trust a "black box." Explainable decisions build confidence in the system.</li>
+          <li><strong>Error detection:</strong> When the model makes a mistake, explainability helps identify what went wrong (wrong symptom interpretation, cultural misunderstanding).</li>
+          <li><strong>Regulatory compliance:</strong> Medical AI systems often require auditable decision trails.</li>
+        </ul>
+
+        <h4>Examples</h4>
+        <ul>
+          <li>A patient describes symptoms using the Amharic term "ራስ ምታት" (headache). The chatbot suggests migraine. <strong>Explainability:</strong> highlights which words triggered this — doctor can verify or correct.</li>
+          <li>Cultural idioms for pain in Amharic may differ from clinical descriptions. XAI shows if the model misinterpreted a cultural expression as a medical symptom.</li>
+          <li>Using <strong>LIME</strong>: show which symptom keywords most influenced the chatbot's recommendation.</li>
+        </ul>
+
+        <h4>Methods</h4>
+        <strong>LIME:</strong> Explains individual predictions by showing which words/features were most important. <strong>Attention visualization:</strong> Show which words the transformer attended to most.
+      </div>
+    </div>
+
+    <!-- DQ5 -->
+    <div class="discussion">
+      <div class="discussion-header">Q5 — Improvements to Amharic Cultural Chatbot for Accuracy, Fairness & Usability</div>
+      <div class="discussion-body">
+        <h4>Cultural Accuracy</h4>
+        <ul>
+          <li>Include <strong>culturally-aware training data</strong>: Ethiopian proverbs, idioms, cultural references annotated by native speakers</li>
+          <li>Involve <strong>Ethiopian linguists and domain experts</strong> in data annotation and model validation</li>
+          <li>Handle <strong>code-switching</strong> between Amharic and English (common in urban Ethiopia)</li>
+          <li>Account for <strong>regional dialects</strong> of Amharic</li>
+        </ul>
+
+        <h4>Fairness</h4>
+        <ul>
+          <li><strong>Diverse training data:</strong> Include text from urban and rural speakers, different age groups, genders</li>
+          <li><strong>Bias auditing:</strong> Regularly test for demographic biases in model outputs</li>
+          <li>Use <strong>F1-score and fairness metrics</strong> across demographic groups, not just overall accuracy</li>
+        </ul>
+
+        <h4>Usability</h4>
+        <ul>
+          <li><strong>Voice interface:</strong> Many Amharic speakers may prefer speech over typing</li>
+          <li><strong>Offline capability:</strong> Limited internet access in rural Ethiopia</li>
+          <li><strong>Simple language:</strong> Avoid technical NLP jargon in responses; match user's language register</li>
+          <li><strong>Feedback mechanism:</strong> Let users flag wrong responses → continuous improvement loop</li>
+          <li><strong>Multilingual support:</strong> Support Afaan Oromo and Tigrinya as well for wider reach</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- QUICK REFERENCE CHEAT SHEET -->
+  <!-- =============================== -->
+  <div class="section">
+    <div class="section-label">Quick Reference</div>
+    <h2>All 30 MCQ Answers at a Glance</h2>
+
+    <table>
+      <tr><th>Q</th><th>Ans</th><th>Key concept</th></tr>
+      <tr><td>1</td><td><em>B</em></td><td>Most critical preprocessing for Amharic = Geez-based morphology handling</td></tr>
+      <tr><td>2</td><td><em>C</em></td><td>Amharic tokenization hard = words include affixes and fused morphemes</td></tr>
+      <tr><td>3</td><td><em>B</em></td><td>Predefined categories to news = Text Classification</td></tr>
+      <tr><td>4</td><td><em>B</em></td><td>Sentiment analysis goal = Classify emotional polarity</td></tr>
+      <tr><td>5</td><td><em>B</em></td><td>AfriBERTa = multilingual transformer pretrained on African languages</td></tr>
+      <tr><td>6</td><td><em>C</em></td><td>Best semantic similarity capture = Word embeddings</td></tr>
+      <tr><td>7</td><td><em>C</em></td><td>AfriBERTa architecture = Transformer</td></tr>
+      <tr><td>8</td><td><em>C</em></td><td>Pretrained models advantage = Transfer learned linguistic knowledge</td></tr>
+      <tr><td>9</td><td><em>C</em></td><td>Amharic low-resource because = Limited labeled datasets</td></tr>
+      <tr><td>10</td><td><em>B</em></td><td>Improve low-resource NLP = Transfer learning</td></tr>
+      <tr><td>11</td><td><em>B</em></td><td>Language detection relies on = Character and word patterns</td></tr>
+      <tr><td>12</td><td><em>B</em></td><td>Multilingual toxic detection hard = Cultural/linguistic variations affect meaning</td></tr>
+      <tr><td>13</td><td><em>D</em></td><td>Best metric for imbalanced = F1-score</td></tr>
+      <tr><td>14</td><td><em>B</em></td><td>Confusion matrix = Visualize classification errors</td></tr>
+      <tr><td>15</td><td><em>A</em></td><td>High recall, low precision = Many false positives</td></tr>
+      <tr><td>16</td><td><em>B</em></td><td>Keyword extraction aims to = Identify important terms</td></tr>
+      <tr><td>17</td><td><em>B</em></td><td>Common keyword extraction approach = TF-IDF</td></tr>
+      <tr><td>18</td><td><em>B</em></td><td>Afaan Oromo sports keyword = Domain-specific terms</td></tr>
+      <tr><td>19</td><td><em>B</em></td><td>Chatbot NLP task = Human-computer interaction using language</td></tr>
+      <tr><td>20</td><td><em>B</em></td><td>RAG combines = Retrieval systems + text generation models</td></tr>
+      <tr><td>21</td><td><em>B</em></td><td>RAG retrieval used to = Fetch relevant docs before generation</td></tr>
+      <tr><td>22</td><td><em>B</em></td><td>XAI important = Helps users understand model decisions</td></tr>
+      <tr><td>23</td><td><em>A</em></td><td>Explaining NLP predictions = LIME</td></tr>
+      <tr><td>24</td><td><em>B</em></td><td>Healthcare chatbot needs XAI = Decisions affect patient outcomes</td></tr>
+      <tr><td>25</td><td><em>B</em></td><td>NLP pipeline = Data collection → Preprocessing → Modeling → Evaluation</td></tr>
+      <tr><td>26</td><td><em>B</em></td><td>Real-world deployment factor = Dataset quality</td></tr>
+      <tr><td>27</td><td><em>B</em></td><td>Data leakage = Using test data during training</td></tr>
+      <tr><td>28</td><td><em>B</em></td><td>Toxic comment ethical issue = Bias and fairness</td></tr>
+      <tr><td>29</td><td><em>B</em></td><td>Domain-specific data importance = Improves contextual understanding</td></tr>
+      <tr><td>30</td><td><em>C</em></td><td>Sentiment analysis output = Polarity classes (pos/neg/neutral)</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    ASTU · NLP Final Exam Preparation · Targeted notes based on Jan-2026 exam · Good Luck! 🍀
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    const storageKey = "nlp-theme";
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      if (toggle) {
+        const isDark = theme === "dark";
+        toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+        toggle.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+    }
+
+    const stored = localStorage.getItem(storageKey);
+    if (stored === "dark" || stored === "light") {
+      applyTheme(stored);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    } else {
+      applyTheme("light");
+    }
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem(storageKey, next);
+        applyTheme(next);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
